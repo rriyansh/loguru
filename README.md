@@ -406,6 +406,17 @@ Although logging impact on performances is in most cases negligible, a zero-cost
 
 <!-- end-of-readme-usage -->
 
+## Verifying an asynchronous sink in this fork
+
+From the checkout root, use an isolated Python environment and install the development extra before running the coroutine sink suite:
+
+```sh
+python -m pip install -e '.[dev]'
+python -m pytest -q tests/test_coroutine_sink.py
+```
+
+For a minimal reproduction, emit the message inside a running event loop and `await logger.complete()` in that same loop before checking captured output. This matches the test suite's pattern and avoids mistaking an unfinished coroutine for a dropped message. The focused command checks coroutine sink behavior; use `python -m tox -e tests` to run the broader suite described in the [upstream contributing guide](CONTRIBUTING.rst).
+
 ## Documentation
 
 - [API Reference](https://loguru.readthedocs.io/en/stable/api/logger.html)
